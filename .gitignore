@@ -6,3 +6,6 @@ delivery_analytics/output/*.csv
 delivery_analytics/output/*.sqlite
 Online_Food_Delivery_Analysis.ipynb
 sql/
+powerbi/**/.pbi/
+powerbi/.github/
+Food_Delivery_Interactive_PowerBI.zip

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Food Delivery"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "89356967-a74c-4472-9081-31c622047bbd"
+  }
+}

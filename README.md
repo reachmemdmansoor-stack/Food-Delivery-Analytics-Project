@@ -19,6 +19,6 @@ See the [project guide](delivery_analytics/README.md) for data preparation, KPI 
 
 The [business report](delivery_analytics/output/business_report.md) includes findings and recommendations. The [quality audit](delivery_analytics/output/quality.json) records cleaning decisions.
 
-The supplied Power BI report is included as received. Its measures have not been reconciled with the new pipeline. The Streamlit dashboard uses the documented KPI definitions.
+The [interactive Power BI project](powerbi/README.md) contains three pages with KPI cards, charts, and slicers. Follow its setup instructions to open `powerbi/Food Delivery.pbip` in Desktop. The original PBIX is retained as supplied. The Streamlit dashboard uses the documented KPI definitions.
 
 The pipeline generates the analytical CSV and SQLite database locally. The source CSV is included to support reproduction.

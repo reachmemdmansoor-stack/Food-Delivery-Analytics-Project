@@ -1,0 +1,203 @@
+table Orders
+	lineageTag: 288fde85-2d83-499d-ab31-67143affd91b
+
+	measure 'Total Orders' = COUNTROWS(Orders)
+		formatString: #,##0
+		lineageTag: 6ae9eb83-1f80-4b68-b66f-82220268c618
+
+	measure 'Delivered Orders' = CALCULATE([Total Orders], Orders[Order Status] = "Delivered")
+		formatString: #,##0
+		lineageTag: 14d59bfc-7bfc-42c5-8875-7e76d7eb7204
+
+	measure 'Cancelled Orders' = CALCULATE([Total Orders], Orders[Order Status] = "Cancelled")
+		formatString: #,##0
+		lineageTag: bc6c0d98-ead4-4697-bb12-6b8d00c694ad
+
+	measure 'Cancellation Rate' = DIVIDE([Cancelled Orders], [Total Orders])
+		formatString: 0.0%
+		lineageTag: a896c050-13b9-4d8f-a2ff-05ca67b63ec8
+
+	measure Revenue = CALCULATE(SUM(Orders[Final Amount]), Orders[Order Status] = "Delivered")
+		formatString: #,##0.00
+		lineageTag: 2e7c2631-a969-4236-9197-ca282c2a7cc1
+
+	measure 'Average Order Value' = CALCULATE(AVERAGE(Orders[Final Amount]), Orders[Order Status] = "Delivered")
+		formatString: #,##0.00
+		lineageTag: c2ea6e70-9c9f-476d-8aa9-a97e0b514685
+
+	measure 'Amount Coverage' = DIVIDE(CALCULATE(COUNT(Orders[Final Amount]), Orders[Order Status] = "Delivered"), [Delivered Orders])
+		formatString: 0.0%
+		lineageTag: c7777d31-837b-490c-bc1c-80ffcaffb045
+
+	measure 'Estimated Profit' = CALCULATE(SUM(Orders[Estimated Profit Value]), Orders[Order Status] = "Delivered")
+		formatString: #,##0.00
+		lineageTag: 9b4f1505-8cce-4ae6-a92f-6aa0d7601727
+
+	measure 'Estimated Margin' = DIVIDE([Estimated Profit], CALCULATE(SUM(Orders[Final Amount]), Orders[Order Status] = "Delivered", NOT ISBLANK(Orders[Estimated Profit Value])))
+		formatString: 0.0%
+		lineageTag: 1b715203-55fa-4731-b122-3bfa31f9ca5f
+
+	measure 'Average Delivery Minutes' = CALCULATE(AVERAGE(Orders[Delivery Minutes]), Orders[Order Status] = "Delivered")
+		formatString: #,##0.0
+		lineageTag: 66682f27-11ed-4c48-886f-01f0e39c0c4e
+
+	measure 'Average Delivery Rating' = CALCULATE(AVERAGE(Orders[Delivery Rating Value]), Orders[Order Status] = "Delivered")
+		formatString: 0.00
+		lineageTag: cb0493cb-eb1a-47c8-98fe-8b4932e7db93
+
+	measure 'Average Restaurant Rating' = CALCULATE(AVERAGE(Orders[Restaurant Rating Value]), Orders[Order Status] = "Delivered")
+		formatString: 0.00
+		lineageTag: dd5ba161-8818-4970-a9f9-cb62980d0bad
+
+	column 'Order ID'
+		dataType: string
+		lineageTag: 98a03ff3-9773-4c71-88ac-90bbe1f83305
+		summarizeBy: none
+		sourceColumn: Order ID
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: 325cdea2-a967-42bd-a811-932189faf806
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Restaurant ID'
+		dataType: string
+		lineageTag: cf1d266d-ecd4-41b8-93db-94f7367842e7
+		summarizeBy: none
+		sourceColumn: Restaurant ID
+
+	column City
+		dataType: string
+		lineageTag: 191fca0f-6a0d-41c5-83e5-ef71c9dd819e
+		summarizeBy: none
+		sourceColumn: City
+
+	column Cuisine
+		dataType: string
+		lineageTag: 2727cdf9-8d4a-4451-b325-dea536b50e28
+		summarizeBy: none
+		sourceColumn: Cuisine
+
+	column 'Order Date'
+		dataType: dateTime
+		lineageTag: 0fc5adc6-9cc3-4add-886c-fec391dfe0e3
+		summarizeBy: none
+		sourceColumn: Order Date
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: c015e565-30c0-48f8-a30d-b6f681d27094
+		summarizeBy: none
+		sourceColumn: Order Status
+
+	column 'Payment Mode'
+		dataType: string
+		lineageTag: a9dabc95-26e9-4a0a-942c-928ac786f3d3
+		summarizeBy: none
+		sourceColumn: Payment Mode
+
+	column 'Day Type'
+		dataType: string
+		lineageTag: d4853332-f3d8-4fed-ad4e-f4f0ad3a131b
+		summarizeBy: none
+		sourceColumn: Day Type
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 1bd137f8-d5cb-4ec7-9a07-c545249afa75
+		summarizeBy: none
+		sourceColumn: Age Group
+
+	column 'Peak Flag'
+		dataType: int64
+		lineageTag: 791537e8-5fb2-43d8-8190-3a2cfcf117aa
+		summarizeBy: none
+		sourceColumn: Peak Flag
+
+	column 'Cancellation Reason'
+		dataType: string
+		lineageTag: cb98d58d-12cb-41ee-bfd3-44da4c64ebd9
+		summarizeBy: none
+		sourceColumn: Cancellation Reason
+
+	column 'Final Amount'
+		dataType: double
+		lineageTag: 149ac154-66b9-4c71-8957-936100b46ca1
+		summarizeBy: none
+		sourceColumn: Final Amount
+
+	column 'Order Value'
+		dataType: double
+		lineageTag: af16c302-c93e-488d-823f-3c2130a5f2e6
+		summarizeBy: none
+		sourceColumn: Order Value
+
+	column Discount
+		dataType: double
+		lineageTag: 4d001f90-eb31-4108-b3ff-f541ef765df2
+		summarizeBy: none
+		sourceColumn: Discount
+
+	column 'Margin Ratio'
+		dataType: double
+		lineageTag: 8631ea33-9b4f-45f6-b75c-a517e533b9f2
+		summarizeBy: none
+		sourceColumn: Margin Ratio
+
+	column 'Estimated Profit Value'
+		dataType: double
+		lineageTag: ab8faea8-7c69-497c-95c6-13804a0a46f2
+		summarizeBy: none
+		sourceColumn: Estimated Profit Value
+
+	column 'Distance Km'
+		dataType: double
+		lineageTag: f62b423e-dcc2-4b62-bbc0-e65b5392f5c9
+		summarizeBy: none
+		sourceColumn: Distance Km
+
+	column 'Delivery Minutes'
+		dataType: double
+		lineageTag: 9f174f08-53b6-42a9-9192-178714a7a532
+		summarizeBy: none
+		sourceColumn: Delivery Minutes
+
+	column 'Delivery Rating Value'
+		dataType: double
+		lineageTag: 33490c3b-4c7e-456e-b402-4fd9fe44cddd
+		summarizeBy: none
+		sourceColumn: Delivery Rating Value
+
+	column 'Restaurant Rating Value'
+		dataType: double
+		lineageTag: c3901a88-ce4c-4af3-9ec2-8f394ad219d8
+		summarizeBy: none
+		sourceColumn: Restaurant Rating Value
+
+	column 'Delivery Category'
+		dataType: string
+		lineageTag: e8477cae-7e6b-48eb-91b2-d399cc9ccf4c
+		summarizeBy: none
+		sourceColumn: Delivery Category
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: d3689a0a-8725-4ce3-a553-30b3866e2da4
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\path\to\analytics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"order_id", "customer_id", "restaurant_id", "city", "cuisine", "order_date", "order_status", "payment_mode", "day_type", "age_group", "peak_hour", "cancellation_reason", "final_amount", "order_value", "discount", "margin_ratio", "estimated_profit", "distance_km", "delivery_minutes", "delivery_rating", "restaurant_rating", "delivery_category"}),
+				    Renamed = Table.RenameColumns(Selected, {{"order_id", "Order ID"}, {"customer_id", "Customer ID"}, {"restaurant_id", "Restaurant ID"}, {"city", "City"}, {"cuisine", "Cuisine"}, {"order_date", "Order Date"}, {"order_status", "Order Status"}, {"payment_mode", "Payment Mode"}, {"day_type", "Day Type"}, {"age_group", "Age Group"}, {"peak_hour", "Peak Flag"}, {"cancellation_reason", "Cancellation Reason"}, {"final_amount", "Final Amount"}, {"order_value", "Order Value"}, {"discount", "Discount"}, {"margin_ratio", "Margin Ratio"}, {"estimated_profit", "Estimated Profit Value"}, {"distance_km", "Distance Km"}, {"delivery_minutes", "Delivery Minutes"}, {"delivery_rating", "Delivery Rating Value"}, {"restaurant_rating", "Restaurant Rating Value"}, {"delivery_category", "Delivery Category"}}),
+				    Typed = Table.TransformColumnTypes(Renamed, {{"Order ID", type text}, {"Customer ID", type text}, {"Restaurant ID", type text}, {"City", type text}, {"Cuisine", type text}, {"Order Date", type date}, {"Order Status", type text}, {"Payment Mode", type text}, {"Day Type", type text}, {"Age Group", type text}, {"Peak Flag", Int64.Type}, {"Cancellation Reason", type text}, {"Final Amount", type number}, {"Order Value", type number}, {"Discount", type number}, {"Margin Ratio", type number}, {"Estimated Profit Value", type number}, {"Distance Km", type number}, {"Delivery Minutes", type number}, {"Delivery Rating Value", type number}, {"Restaurant Rating Value", type number}, {"Delivery Category", type text}}, "en-US"),
+				    Month = Table.AddColumn(Typed, "Month Start", each if [Order Date] = null then null else Date.StartOfMonth([Order Date]), type date)
+				in
+				    Month
+
