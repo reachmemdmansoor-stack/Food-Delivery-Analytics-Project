@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+delivery_analytics/output/*.csv
+delivery_analytics/output/*.sqlite
+Online_Food_Delivery_Analysis.ipynb
+sql/

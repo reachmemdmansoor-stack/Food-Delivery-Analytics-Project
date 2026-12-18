@@ -1,0 +1,19 @@
+{
+  "source_rows": 100000,
+  "source_columns": 34,
+  "identical_rows_removed": 0,
+  "age_invalid_to_null": 0,
+  "delivery_rating_invalid_to_null": 0,
+  "restaurant_rating_invalid_to_null": 18019,
+  "order_value_invalid_to_null": 0,
+  "discount_invalid_to_null": 0,
+  "final_amount_invalid_to_null": 0,
+  "distance_km_invalid_to_null": 0,
+  "delivery_minutes_invalid_to_null": 0,
+  "cancelled_delivery_observations_excluded": 10006,
+  "delivered_amounts_reconstructed": 9582,
+  "delivered_amounts_missing": 38447,
+  "observed_amount_mismatches": 0,
+  "customer_ids_with_conflicting_attributes": 8969,
+  "restaurant_ids_with_conflicting_attributes": 900
+}
