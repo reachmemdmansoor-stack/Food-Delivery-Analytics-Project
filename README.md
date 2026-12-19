@@ -1,6 +1,7 @@
 # Online Food Delivery Analysis
 
-A reproducible analysis of 100,000 food delivery orders using Python, SQL, and Streamlit.
+A reproducible analysis of 100,000 food delivery orders using Python, SQL, and Interactive Power BI.
+.
 
 ## Getting started
 
